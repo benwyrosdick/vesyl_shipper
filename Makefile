@@ -12,6 +12,7 @@ PRG   = $(BUILD)/$(NAME).prg
 NES   = $(BUILD)/$(NAME).nes
 CFG   = nrom128.cfg
 HDR   = $(BUILD)/header.bin
+LAB   = $(BUILD)/$(NAME).lbl
 
 # Absolute path so install symlink works on macOS (no ln -r) and RetroArch gets a real path
 NES_ABS := $(abspath $(NES))
@@ -41,12 +42,15 @@ endif
 
 all: $(NES) install
 
+# -g embeds debug info so ld65 -Ln can emit a full symbol table (ZP symbols are
+# file-local to ca65 and otherwise invisible to the linker). Debug info does not
+# affect the linked ROM bytes.
 $(OBJ): $(SRC)
 	mkdir -p $(BUILD)
-	$(CC65) $(SRC) -o $(OBJ)
+	$(CC65) -g $(SRC) -o $(OBJ)
 
 $(PRG): $(OBJ) $(CFG)
-	$(LD65) -C $(CFG) $(OBJ) -o $(PRG)
+	$(LD65) -C $(CFG) $(OBJ) -o $(PRG) -Ln $(LAB)
 
 # iNES: 1 PRG, 0 CHR (CHR-RAM), mapper 0, vertical mirroring (horizontal scroll)
 $(HDR):
@@ -75,8 +79,13 @@ run: $(NES)
 	@echo "Tip: if the core is missing, in RetroArch use Online Updater → Core Downloader → Nestopia"
 	"$(RA_BIN)" -L $(RA_CORE) "$(NES_ABS)"
 
-clean:
-	rm -rf $(BUILD)
-	rm -f $(RA_NES)/$(NAME).nes
+# Headless emulator tests (jsnes). See tests/headless/README.md.
+test: $(NES)
+	@if [ ! -d tests/headless/node_modules/jsnes ]; then \
+		echo "jsnes is missing — install it once with:"; \
+		echo "  cd tests/headless && npm install"; \
+		exit 1; \
+	fi
+	cd tests/headless && node run.js
 
-.PHONY: all install run clean
+.PHONY: all install run test clean

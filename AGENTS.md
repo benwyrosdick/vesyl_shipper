@@ -17,6 +17,7 @@ out of a warehouse and hand it to a delivery truck before the clock runs out.
 ```bash
 make                 # build + symlink into the RetroArch roms dir
 make clean && make   # prefer this after large edits
+make test            # headless emulator regression suite (jsnes)
 ```
 
 `ca65` / `ld65` must be on `PATH`. The Makefile parameterizes them, so an out-of-`PATH`
@@ -35,8 +36,19 @@ Verify a change by diffing the ROM, not by eyeballing the assembly:
 sha256sum build/vesyl_shipper.nes
 ```
 
-There is no test harness (`tests/` is empty) and no emulator is guaranteed to be on `PATH`,
-so treat "rebuild + confirm it still links + reason carefully" as the baseline.
+## Tests
+
+`make test` runs the real ROM headlessly in jsnes under Node and asserts on zero-page state
+read straight out of emulated CPU memory. First run needs `cd tests/headless && npm install`.
+See `tests/headless/README.md` for the harness API and a list of gotchas that have already
+produced wrong test results.
+
+**Prefer measured values over hand-derived ones.** Gravity, jump velocity and the sub-pixel
+accumulators are fixed-point in 1/16 px units, and hand arithmetic gets the arcs wrong — the
+first hand computation of jump rise was 37px, the emulator says 39. Level geometry built on
+reach margins depends on these numbers, so `run.js` pins them and goes red if they move.
+
+No display or GUI emulator is required, and none is guaranteed to be on `PATH`.
 
 ## Game flow
 

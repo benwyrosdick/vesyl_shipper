@@ -2181,7 +2181,7 @@ check_truck:
 	rts
 
 ; -------------------------
-; Level timer (20s)
+; Level timer (TIMER_SEC_INIT seconds)
 ; -------------------------
 update_timer:
 	lda timer_sec

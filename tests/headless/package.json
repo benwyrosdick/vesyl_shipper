@@ -1,0 +1,14 @@
+{
+  "name": "vesyl-shipper-headless-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless jsnes harness for vesyl-shipper. Reads zero-page state directly, so tests assert on game logic rather than pixels.",
+  "main": "run.js",
+  "scripts": {
+    "test": "node run.js"
+  },
+  "dependencies": {
+    "jsnes": "^3.1.0"
+  }
+}
