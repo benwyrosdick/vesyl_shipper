@@ -1,0 +1,44 @@
+Makefile
+  s_16f3e9c395e652::t_a48bd765a28c3c 84-88
+  s_16f3e9c395e652::t_68efc059c3540e 15,45-47,50,53,82-83,89,91
+src/main.s
+  s_16f3e9c395e652::t_3aad431b092faf 2184
+tests/headless/package.json
+  s_16f3e9c395e652::t_ad64e62558ff8c 1-11,13-14
+  s_16f3e9c395e652::t_a21cc81afc6f19 12
+tests/headless/run.js
+  s_16f3e9c395e652::t_bcdcfb4e1a7344 42-44,48,59,117,161
+  s_16f3e9c395e652::t_9c44852aff0381 164-165,167-168
+  s_16f3e9c395e652::t_99921ed61f75af 33-34,204-207,213,216
+  s_16f3e9c395e652::t_a519d68406b07e 32,69,82
+  s_16f3e9c395e652::t_3aa834656e5122 1-29,31,35-41,45-47,49-58,60-68,70-81,83-105,108-109,111-116,118-131,134-136,138-154,158,170-203,217-222,227,232-244
+  s_16f3e9c395e652::t_184c92a70cdeac 30,106-107,110,132-133,137,155-157,159-160,162-163,166,169,208-212,214-215,223-226,228-231
+tests/headless/README.md
+  s_16f3e9c395e652::t_d953ee9691ea44 1-65
+.gitignore
+  s_16f3e9c395e652::t_02ebd44b6ab4bf 4-5
+  s_16f3e9c395e652::t_f4fa33c6617bbd 6
+tests/headless/harness.js
+  s_16f3e9c395e652::t_67b1db3ae804ae 1-117,123-178
+  s_16f3e9c395e652::t_28ece85226ce4f 118-122
+AGENTS.md
+  s_16f3e9c395e652::t_96a3f00d59a182 20,39-51
+tests/headless/package-lock.json
+  s_16f3e9c395e652::t_291a9ab22ff9d7 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "33473b514482e787017fb35d9c6401a9f3cd08ef",
+  "prompts": {},
+  "sessions": {
+    "s_16f3e9c395e652": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2612d-8f0a-7680-9be4-d9e35635c657",
+        "model": "qwen4-basalt"
+      },
+      "human_author": "Ben Wyrosdick <ben.wyrosdick@gmail.com>"
+    }
+  }
+}
