@@ -9,6 +9,7 @@
 // Run: node tests/headless/run.js   (or `make test`)
 
 import { Game, boot, play, BTN, ROM_PATH, LABEL_PATH } from "./harness.js";
+import { winningRun } from "./route.js";
 import { readFileSync } from "node:fs";
 
 let passed = 0, failed = 0;
@@ -209,11 +210,29 @@ group("forklift rules");
   // the array width without hard-coding it. (Compare label ADDRESSES, not memory values.)
   const width = g.labels.get("forklift_x_hi") - g.labels.get("forklift_x_lo");
   ok("forklift state arrays are NUM_FORKLIFTS=2 wide", width === 2, `label gap=${width}`);
-  // Patrol band: FORKLIFT_MIN_X=24 .. FORKLIFT_MAX_L=$80=128 (lo-byte coords).
-  ok("forklifts start inside their patrol band",
-    getA(g, "forklift_x_lo", 0) >= 24 && getA(g, "forklift_x_lo", 0) < 128 &&
-    getA(g, "forklift_x_lo", 1) >= 24 && getA(g, "forklift_x_lo", 1) < 128,
-    `f0=${getA(g, "forklift_x_lo", 0)} f1=${getA(g, "forklift_x_lo", 1)}`);
+  // Patrol band is 16-bit: [FORKLIFT_MIN_X, FORKLIFT_MAX_H<<8 | FORKLIFT_MAX_L] = [24, 384].
+  // An earlier version of this test read only the lo byte and capped at 128, which
+  // silently described the wrong band — the forklifts cross 256 and roam most of the
+  // way to the truck.
+  const fx = i => getA(g, "forklift_x_lo", i) | (getA(g, "forklift_x_hi", i) << 8);
+  ok("forklifts start inside their 16-bit patrol band",
+    fx(0) >= 24 && fx(0) <= 384 && fx(1) >= 24 && fx(1) <= 384,
+    `f0=${fx(0)} f1=${fx(1)}`);
+  // Let them roam and confirm the bound actually holds at 16-bit resolution.
+  const h = play();
+  let maxFx = 0, minFx = 999;
+  for (let i = 0; i < 900; i++) {
+    h.step(1);
+    for (const k of [0, 1]) {
+      const v = getA(h, "forklift_x_lo", k) | (getA(h, "forklift_x_hi", k) << 8);
+      if (v > maxFx) maxFx = v;
+      if (v < minFx) minFx = v;
+    }
+  }
+  ok("forklifts stay within [24,384] while roaming",
+    minFx >= 24 && maxFx <= 384, `min=${minFx} max=${maxFx}`);
+  ok("forklifts actually roam past x=128 (band is wider than lo byte)",
+    maxFx > 128, `max=${maxFx}`);
 }
 
 group("timer and timeout");
@@ -231,6 +250,26 @@ group("timer and timeout");
   h.until(x => x.get("game_state") !== 1, 200);
   ok("timer expiry leaves PLAY", h.get("game_state") !== 1, `state=${h.get("game_state")}`);
   ok("timer expiry goes to TIMEOUT (4)", h.get("game_state") === 4, `got ${h.get("game_state")}`);
+}
+
+group("scripted winning run");
+{
+  // The only honest way to tune TIMER_SEC_INIT is to know how long a competent run
+  // actually takes. This drives the real ROM start-to-finish: shelf chain, pickup,
+  // forklift evasion, truck.
+  const r = winningRun();
+  ok("bot completes the level", r.won, `state=${r.state}`);
+  ok("bot reaches WIN state (2)", r.state === 2, `got ${r.state}`);
+  ok("bot is still carrying at the win", r.carrying);
+  // Pinned measured figure, not a guess. A change to physics, geometry or the route
+  // moves this; re-measure it deliberately rather than editing the number to pass.
+  ok("full run takes 439 frames", r.frames === 439, `got ${r.frames}`);
+  ok("run wins with the clock still running", r.timerLeft >= 15, `timer=${r.timerLeft}s`);
+  // Determinism matters: the harness has no RNG seeding, so a differing result means
+  // the route depends on wall-clock or emulator state and is not a real regression guard.
+  const again = winningRun();
+  ok("the run is reproducible", again.frames === r.frames && again.won === r.won,
+    `${r.frames} vs ${again.frames}`);
 }
 
 // =====================================================================

@@ -63,3 +63,15 @@ The Makefile must keep emitting labels — without `-Ln` there are no symbols to
   metasprite, so those fields go stale while carrying. Assert on `has_package` instead.
 - **PLAT2 lives at world X 320+**, so its hi byte is 1. Use the `worldX` setter rather than
   writing `player_x_lo` directly, or the value silently wraps.
+- **Never compare `worldX` with `===` against a walk target.** The player accelerates to
+  24/16 px per frame, so it steps over the target and reverses; you then walk back in from
+  the wrong side and arrive carrying momentum pointed the *opposite* way to the one you
+  asked for. This cost a jump that looked impossible: the route drifted 3px right of where
+  it thought it was standing and fell past the shelf. Compare with a tolerance (`tol = 2`).
+- **A jump needs A released for one frame before it can be pressed again.** Pressing A on
+  consecutive frames leaves `vel_y` clipped by the jump-cut logic, so the player barely
+  leaves the ground.
+- **The forklift patrol band is 16-bit: [24, 384].** Reading only `forklift_x_lo` and capping
+  at `FORKLIFT_MAX_L` = $80 describes a band of [24, 128] that does not exist. This matters
+  because the route to the truck crosses the whole band — a side hit calls
+  `forklift_knock_package`, which clears `has_package` and the run is unrecoverable.

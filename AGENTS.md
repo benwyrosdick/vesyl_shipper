@@ -50,6 +50,28 @@ reach margins depends on these numbers, so `run.js` pins them and goes red if th
 
 No display or GUI emulator is required, and none is guaranteed to be on `PATH`.
 
+### The scripted winning run
+
+`route.js` drives a complete win against the real ROM: the shelf chain up to the package, the
+pickup, forklift evasion on the way out, and the truck. It is deterministic — the same ROM and
+inputs produce the same 439 frames every boot, and `run.js` pins that figure, so a change to
+physics or geometry has to be re-measured deliberately rather than quietly retuned.
+
+Against that run, the level budget breaks down as:
+
+| Leg | Frames | Seconds |
+|-----|--------|---------|
+| spawn → package in hand | 234 | 3.9 |
+| pickup → win | 168 | 2.8 |
+| **PLAY total** | **402** | **6.7** |
+
+A clean run spends about **27% of `TIMER_SEC_INIT` = 25** and finishes with 19s on the clock.
+That whole margin is fumble budget: three platform hops plus four forklift dodges, with no
+recovery allowance. Two things make the last leg harder than it looks — the carrying jump only
+rises 32px instead of 39, and the forklifts roam to world X **384** (not 128; the lo-byte bound
+`FORKLIFT_MAX_L` is paired with `FORKLIFT_MAX_H = 1`), so the run to the truck crosses live
+traffic. A route that ignores them loses the box around x=342 and can never win.
+
 ## Game flow
 
 `TITLE` → Start → `PLAY` (25s) → deliver → `WIN`

@@ -114,6 +114,13 @@ export class Game {
     }
   }
 
+  /** Is this button currently held? Needed for edge-sensitive input (jump). */
+  isDown(name) {
+    const b = BTN[name];
+    if (b === undefined) throw new Error(`unknown button: ${name}`);
+    return this._held.has(b);
+  }
+
   releaseAll() {
     // _held stores button numbers, not names — go straight to jsnes.
     for (const b of [...this._held]) {
