@@ -224,7 +224,12 @@ rng:               .res 1   ; 8-bit LFSR seed (must be non-zero)
 ; BSS — OAM must be at $0200
 ; -------------------------
 	.segment "BSS"
+; oam_shadow MUST stay the first symbol in BSS. nrom128.cfg pins the BSS segment
+; start to $0200 and `nmi` hardcodes `lda #$02 / sta OAMDMA`, so the two must agree.
+; Declaring anything above shifts oam_shadow off $0200 and DMA copies garbage.
+; The .assert is evaluated at link time.
 oam_shadow: .res 256
+	.assert oam_shadow = $0200, error, "oam_shadow must be the first BSS symbol at $0200 (nmi hardcodes OAM DMA page $02)"
 
 ; -------------------------
 ; RODATA
