@@ -1,0 +1,31 @@
+AGENTS.md
+  s_16f3e9c395e652::t_5ed54c6f7808cd 53-74
+tests/headless/README.md
+  s_16f3e9c395e652::t_1e14c478f7dc0c 66-77
+tests/headless/run.js
+  s_16f3e9c395e652::t_b06a0e4bb102f1 12,213-235,255-272
+  s_16f3e9c395e652::t_c4d29d5649272e 273-274
+tests/headless/route.js
+  s_16f3e9c395e652::t_f56caa9d3cff05 20,148-149,166-168
+  s_16f3e9c395e652::t_8f5841e41cd250 30-42,143-145,150,152-163,165,180
+  s_16f3e9c395e652::t_9f8c55a540a6e1 29,43-51,54,64,123-124,130-132
+  s_16f3e9c395e652::t_93faece51b8efd 1-19,21-28,52-53,55-63,65-122,125-129,133-142,146-147,151,164,169-179,181-184
+tests/headless/harness.js
+  s_16f3e9c395e652::t_d88baff2449e91 117-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3518c84ea31087d8d4462171b6325c7fcbc717a6",
+  "prompts": {},
+  "sessions": {
+    "s_16f3e9c395e652": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2612d-8f0a-7680-9be4-d9e35635c657",
+        "model": "qwen4-basalt"
+      },
+      "human_author": "Ben Wyrosdick <ben.wyrosdick@gmail.com>"
+    }
+  }
+}
