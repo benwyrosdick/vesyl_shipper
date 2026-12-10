@@ -1,0 +1,29 @@
+AGENTS.md
+  s_16f3e9c395e652::t_03a3926f9a2076 1-138,147-162,171-175
+  s_16f3e9c395e652::t_65d4fecbdb3424 140-142,163-166
+  s_16f3e9c395e652::t_f228e0c881d4d5 139
+  s_16f3e9c395e652::t_59cea94f3c208a 143-146
+  s_16f3e9c395e652::t_fd884becf5b093 167-170
+  s_16f3e9c395e652::t_d9cad690794bdc 176-178
+  s_16f3e9c395e652::t_234f7252cf1f91 179
+src/main.s
+  s_16f3e9c395e652::t_b2100f054574df 227-230,232
+CLAUDE.md
+  s_16f3e9c395e652::t_f599037b030c41 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6b8206304cba7385564578665fbadb1318d4c6a5",
+  "prompts": {},
+  "sessions": {
+    "s_16f3e9c395e652": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2612d-8f0a-7680-9be4-d9e35635c657",
+        "model": "qwen4-basalt"
+      },
+      "human_author": "Ben Wyrosdick <ben.wyrosdick@gmail.com>"
+    }
+  }
+}
